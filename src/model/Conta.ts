@@ -1,22 +1,31 @@
 export class Conta{
-  private _nome:string;
-  private _sobrenome:string;
-  private _email:string;
-  private _telefone:string;
-  private _diaAniver:number;
+  
+  private _numero!:number;
+  private _nome!:string;
+  private _sobrenome!:string;
+  private _email!:string;
+  private _telefone!:string;
+  private _diaAniver!:number;
 
-  constructor(nome:string, sobrenome:string, email:string, telefone:string, diaAniver:number){
+  constructor(numero:number,nome:string, sobrenome:string, email:string, telefone:string, diaAniver:number){
+    this._numero = numero;
     this._nome = nome;
     this._sobrenome = sobrenome;
     this._email = email;
     this._telefone = telefone;
     this._diaAniver = diaAniver;
   }
+  public get numero(){
+    return this._numero;
+  }
+  public set numero(numero:number){
+    this._numero = numero;
+  }
 
   public get nome(){
     return this._nome;
   }
-  public set numero(nome:string){
+  public set nome(nome:string){
     this._nome = nome;
   }
    
@@ -52,6 +61,7 @@ export class Conta{
     console.log("\n*****************************************************");
     console.log("Dados da Conta:");
     console.log("*******************************************************");
+    console.log(`Numero da conta: ${this._numero}`);
     console.log(`Nome Completo: ${this._nome} ${this._sobrenome}`);
     console.log(`Email: ${this._email}`);
     console.log(`Telefone: ${this._telefone}`);

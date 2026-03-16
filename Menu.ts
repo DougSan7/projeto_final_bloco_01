@@ -2,17 +2,16 @@ import readlinesync = require("readline-sync");
 import {Conta} from "./src/model/Conta";
 import { Sandalia } from "./src/model/Sandalia";
 import { Tenis } from "./src/model/Tenis";
+import { ContaController } from "./src/Controller/ContaController";
 
 export function Main(){
-
-  let opcao:number;
-   let prodSandalia:Sandalia = new Sandalia("Preto", "Havaianas Top", 39, "sim");
+  let prodSandalia:Sandalia = new Sandalia("Preto", "Havaianas Top", 39, "sim");
   let prodTenis:Tenis = new Tenis("Preto", "Nike Air Max 90", 42, "alto");
-  let nome, sobrenome, email, telefone, diaAniver: number; 
-  let verProd:number;
-  
-   const listaContas: Array<Conta> = new Array<Conta>;
 
+
+  let numeroAt, opcao, numero, nome, sobrenome, email, telefone, diaAniver: number; 
+  
+  let contas: ContaController = new ContaController();
 
   do {
 
@@ -20,7 +19,6 @@ export function Main(){
     console.log("*****************************************************");
     console.log("                   Seja bem vindo a                  ");
     console.log("                       SKTenis                       ");
-    console.log("                                                     ");
     console.log("*****************************************************");
     console.log("O que deseja fazer?");
     console.log("*****************************************************");
@@ -29,8 +27,7 @@ export function Main(){
     console.log("            2 - Listar contas cadastradas            ");
     console.log("            3 - Atualizar minha conta                ");
     console.log("            4 - Apagar Conta                       \n");
-    console.log("            5 - Fazer um pedido                      ");
-    console.log("            6 - Visualizar prodiutos                 ");
+    console.log("            5 - Visualizar prodiutos                 ");
     console.log("            0 - Sair                                 ");
     console.log("                                                     ");
     console.log("*****************************************************");
@@ -63,15 +60,15 @@ export function Main(){
         diaAniver = readlinesync.questionInt(""); 
         console.clear();
 
-        console.log("Cadastro Concluido com sucesso!")
+        contas.cadastrar(new Conta(contas.gerarNumero(), nome, sobrenome,email,telefone,diaAniver));
+        
         
         keyPress();
         console.clear();
         break;
       
       case 2:
-        console.log("\nListar todas as Contas\n");
-     
+        contas.listarTodos();
         
         keyPress();
         console.clear();
@@ -80,6 +77,31 @@ export function Main(){
       case 3:
         console.log("\nAtualizar minha conta\n");
 
+        console.log("Digite o numero da conta");
+        numeroAt = readlinesync.questionInt("");        
+
+        let conta = contas.buscarNoArray(numeroAt);
+
+        if(conta != null){
+          console.log("Digite seu nome: ");
+          nome = readlinesync.question("");
+
+          console.log("Digite seu sobrenome: ");
+          sobrenome = readlinesync.question("");
+
+          console.log("Digite seu email: ");
+          email = readlinesync.question(""); 
+          
+          console.log("Digite seu telefone: ");
+          telefone = readlinesync.question(""); 
+          
+          console.log("Digite o dia do seu aniversario: ");
+          diaAniver = readlinesync.questionInt(""); 
+          console.clear();
+
+          contas.atualizar(new Conta(numeroAt, nome, sobrenome,email,telefone,diaAniver));
+        }
+        
         keyPress();
         console.clear();
         break;
@@ -87,21 +109,17 @@ export function Main(){
       case 4:
         console.log("\nApagar Conta\n");
 
+        console.log('Digite o numero da conta a ser apagada: ');
+        numero = readlinesync.questionInt('');
+        contas.deletar(numero);        
         keyPress();
         console.clear();
         break;
       
       case 5:
-        console.log("\nAtualizar meu pedido\n");
-
-        keyPress();
-        console.clear();
-        break;
-      
-      case 6:
         console.log("\nVisualizar produtos\n");
-        verProd = readlinesync.questionInt("Qual produto você quer ver?\n [1] - Tenis \n [2] - Sandalia\n");
-        if(verProd === 1 ){
+        opcao = readlinesync.questionInt("Qual produto você quer ver?\n [1] - Tenis \n [2] - Sandalia\n");
+        if(opcao === 1 ){
           prodTenis.visualizar();
         }else{
           prodSandalia.visualizar();
@@ -111,13 +129,12 @@ export function Main(){
         console.clear();
         break;
       
-      case 7:
         default:
-        console.log("\nOpcao invalida!\n");
+          console.log("\nOpcao invalida!\n");
 
-        keyPress();
-        console.clear();
-        break;
+          keyPress();
+          console.clear();
+          break;
     }
 
   }while(true)
