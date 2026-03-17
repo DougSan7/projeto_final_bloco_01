@@ -24,8 +24,8 @@ export function Main(){
     console.log("            1 - Criar Conta                          ");
     console.log("            2 - Listar contas cadastradas            ");
     console.log("            3 - Atualizar minha conta                ");
-    console.log("            4 - Apagar Conta                       \n");
-    console.log("            5 - Visualizar prodiutos                 ");
+    console.log("            4 - Apagar Conta                         ");
+    console.log("            5 - Visualizar produtos                  ");
     console.log("            0 - Sair                                 ");
     console.log("                                                     ");
     console.log("*****************************************************");
