@@ -1,4 +1,5 @@
-import { Calcado } from "./calcado";
+import { Calcado } from "./Calcado";
+
 
 export class Sandalia extends Calcado{
 
@@ -17,27 +18,12 @@ export class Sandalia extends Calcado{
   }
   
   public visualizar(): void {
-      super.visualizar();
-      console.log(`E resistente a agua: ${this._resistenteAgua}`);
+    super.visualizar();
+    console.log(`E resistente a agua: ${this._resistenteAgua}`);
       
   }
 
-
-
-
-
-
-
-
-
 }
-/*   let sandalia01:Sandalia = new Sandalia("Preto", "Havaianas Top", 39, "sim");
-  let sandalia02:Sandalia = new Sandalia("Bege", "Melissa Sun", 37, "não")
-  let sandalia03:Sandalia = new Sandalia("Marrom", "Sandália de Couro Pegada", 42, "não")
-  let sandalia04:Sandalia = new Sandalia("Rosa", "Ipanema Charm", 36, "sim")
-  let sandalia05:Sandalia = new Sandalia("Azul", "Kenner Summer", 41, "sim")
-  
-  const listaSandalia = [sandalia01,sandalia02,sandalia03,sandalia04,sandalia05]; */
 
 
 

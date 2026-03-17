@@ -3,11 +3,9 @@ import {Conta} from "./src/model/Conta";
 import { Sandalia } from "./src/model/Sandalia";
 import { Tenis } from "./src/model/Tenis";
 import { ContaController } from "./src/Controller/ContaController";
+import { ListaS, listaT, } from "./src/model/Pedido";
 
 export function Main(){
-  let prodSandalia:Sandalia = new Sandalia("Preto", "Havaianas Top", 39, "sim");
-  let prodTenis:Tenis = new Tenis("Preto", "Nike Air Max 90", 42, "alto");
-
 
   let numeroAt, opcao, numero, nome, sobrenome, email, telefone, diaAniver: number; 
   
@@ -118,36 +116,40 @@ export function Main(){
       
       case 5:
         console.log("\nVisualizar produtos\n");
-        opcao = readlinesync.questionInt("Qual produto você quer ver?\n [1] - Tenis \n [2] - Sandalia\n");
-        if(opcao === 1 ){
-          prodTenis.visualizar();
-        }else{
-          prodSandalia.visualizar();
+        opcao = readlinesync.questionInt("Qual produto voce quer ver?\n\n [1] - Tenis \n [2] - Sandalia\n [3] - Todos os produtos\n              ");
+        switch(opcao){
+          case 1: 
+            console.log('Todos os Tenis!');
+            listaT();
+            break;
+          case 2:
+            console.log('Todos as Sandalias!');
+            ListaS();
+            break;
+          case 3:
+            console.log('Todos as Produtos!');
+            ListaS();
+            listaT();
+            break;
+          default:
+            console.log('Opcao invalida!');
+            break;  
         }
 
         keyPress();
         console.clear();
-        break;
-      
-        default:
-          console.log("\nOpcao invalida!\n");
+        break;      
+      default:
+        console.log("\nOpcao invalida!\n");
 
-          keyPress();
-          console.clear();
-          break;
+        keyPress();
+        console.clear();
+        break;
     }
 
   }while(true)
 
 }
-
-
-
-
-
-
-
-
 
 
 
